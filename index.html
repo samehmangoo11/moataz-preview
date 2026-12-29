@@ -2125,26 +2125,26 @@ requestAnimationFrame(loop);
     var r1 = rand(7);
     // asphalt albedo: dark, low-contrast grain, faint wear lanes
     TEX.asphalt = tex(cv(512, function (x, s) {
-      x.fillStyle = '#26292e'; x.fillRect(0, 0, s, s);
+      x.fillStyle = '#57565 3'.replace(' ',''); x.fillRect(0, 0, s, s);
       for (var i = 0; i < 30000; i++) {
-        var v = 30 + r1() * 26 | 0;
-        x.fillStyle = 'rgba(' + v + ',' + (v + 1) + ',' + (v + 4) + ',' + (0.10 + r1() * 0.22) + ')';
+        var v = 74 + r1() * 34 | 0;
+        x.fillStyle = 'rgba(' + v + ',' + v + ',' + (v - 2) + ',' + (0.10 + r1() * 0.22) + ')';
         x.fillRect(r1() * s, r1() * s, 1, 1);
       }
       for (var k = 0; k < 18; k++) { // faint tar repairs
         x.beginPath(); var px = r1() * s, py = r1() * s, pr = 20 + r1() * 70;
-        x.fillStyle = 'rgba(20,22,26,' + (0.05 + r1() * 0.09) + ')';
+        x.fillStyle = 'rgba(58,58,56,' + (0.05 + r1() * 0.09) + ')';
         x.ellipse(px, py, pr, pr * (0.4 + r1() * 0.5), r1() * 3, 0, 7); x.fill();
       }
       // wheel-polished lanes
       for (var w = 0; w < 2; w++) {
         var gx = s * (0.28 + w * 0.42);
         var g = x.createLinearGradient(gx - 40, 0, gx + 40, 0);
-        g.addColorStop(0, 'rgba(120,126,134,0)'); g.addColorStop(0.5, 'rgba(120,126,134,0.10)'); g.addColorStop(1, 'rgba(120,126,134,0)');
+        g.addColorStop(0, 'rgba(150,150,147,0)'); g.addColorStop(0.5, 'rgba(150,150,147,0.12)'); g.addColorStop(1, 'rgba(150,150,147,0)');
         x.fillStyle = g; x.fillRect(gx - 40, 0, 80, s);
       }
       // hairline cracks
-      x.strokeStyle = 'rgba(14,15,18,0.35)'; x.lineWidth = 1;
+      x.strokeStyle = 'rgba(44,44,42,0.35)'; x.lineWidth = 1;
       for (var c = 0; c < 9; c++) {
         x.beginPath(); var cx0 = r1() * s, cy0 = r1() * s; x.moveTo(cx0, cy0);
         for (var seg = 0; seg < 6; seg++) { cx0 += (r1() - 0.5) * 60; cy0 += (r1() - 0.5) * 60; x.lineTo(cx0, cy0); }
@@ -2251,14 +2251,14 @@ requestAnimationFrame(loop);
       }
     }
     S.traverse(function (o) {
-      if (o.isHemisphereLight) { o.intensity = 0.40; o.color.setHex(0xc9dcef); o.groundColor.setHex(0x7a6952); }
+      if (o.isHemisphereLight) { o.intensity = 0.62; o.color.setHex(0xcfe0f0); o.groundColor.setHex(0x7a6952); }
       if (o.isAmbientLight) o.intensity *= 0.5;
     });
     // cool sky fill from the opposite side keeps shadows from going black
-    var fill = new THREE.DirectionalLight(0xa9c2e2, 0.22);
+    var fill = new THREE.DirectionalLight(0xb2c9e6, 0.32);
     fill.position.set(-70, 45, -55); S.add(fill);
     // warm bounce off the pavement
-    var bounce = new THREE.DirectionalLight(0xffd0a6, 0.18);
+    var bounce = new THREE.DirectionalLight(0xffd6b0, 0.24);
     bounce.position.set(30, -20, 40); S.add(bounce);
   });
 
@@ -2345,7 +2345,7 @@ requestAnimationFrame(loop);
         if (hex === 0x3b3f47) {           // asphalt ribbons
           nm.map = TEX.asphalt; nm.roughnessMap = TEX.asphaltRough;
           nm.roughness = 0.92; nm.metalness = 0.0; nm.envMapIntensity = 0.07;
-          nm.color.setHex(0xd8d6d0);
+          nm.color.setRGB(1.02, 1.02, 1.0);
         } else if (hex === 0xb8b2a4) {     // ground plane
           nm.map = TEX.concrete; nm.roughness = 0.95; nm.metalness = 0.02; nm.envMapIntensity = 0.4;
           nm.color.setHex(0xcfc6b4);
